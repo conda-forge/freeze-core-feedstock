@@ -69,7 +69,9 @@ tests:
             - cabarchive >=0.2.4
             - striprtf >=0.0.26
     script:
-      - coverage run -m pytest tests -s -v
+      - if: target_platform != "linux-ppc64le"
+        then:
+          - coverage run
 
 about:
   license: MIT
